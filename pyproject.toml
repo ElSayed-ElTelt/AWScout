@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "aws-scanner"
+version = "0.1.0"
+description = "AWS account scanner — collects raw data from AWS services via MCP"
+requires-python = ">=3.11"
+dependencies = [
+    "boto3>=1.34",
+    "tqdm>=4.66",
+    "mcp>=1.0",
+    "python-dotenv>=1.0",
+    "openpyxl>=3.1",
+]
+
+[project.scripts]
+aws-scanner-mcp = "aws_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["core", "aws_mcp"]
